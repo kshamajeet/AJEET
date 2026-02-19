@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ajeet Kumar Srivastava - Academic Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 0 auto 30px;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .hero .title {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+            opacity: 0.95;
+        }
+
+        .hero .institution {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .hero .tagline {
+            font-size: 1em;
+            opacity: 0.85;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quick-links a {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .quick-links a:hover {
+            background-color: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Section Styling */
+        .section {
+            background: white;
+            padding: 50px;
+            margin: 40px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            font-size: 2em;
+            color: #1e3c72;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #27ae60;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* About Section */
+        .about-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Expertise Cards */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .expertise-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f5 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #27ae60;
+            transition: all 0.3s;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .expertise-card h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Research Highlights */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(39,174,96,0.3);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        /* Publications */
+        .publication-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .publication-item {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #1e3c72;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .publication-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .publication-title {
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .publication-details {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* Contact Section */
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 30px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(30,60,114,0.3);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30,60,114,0.4);
+        }
+
+        .resume-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            box-shadow: 0 5px 15px rgba(39,174,96,0.3);
+        }
+
+        .resume-btn:hover {
+            box-shadow: 0 8px 20px rgba(39,174,96,0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #1e3c72;
+            color: white;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8em;
+            }
+
+            .section {
+                padding: 30px 20px;
+            }
+
+            .expertise-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <img src="data:image/jpeg;base64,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 Kq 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 RY7tM7L63gWs+0R1An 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 rz4qeaqiw+eijmMc4AeJHO1r6fF3WyvWOn Rr9j+eK/wDNZPE+2HFMqg4ljLvfZCT9SvC4jxLX1p9+Xfk4afeK8cxu6i7/AB6qkxE+lfB4rJG7dMgJC43Lj1KpB+oUYxyVXuXGw5hWj2Pn8j4ttTt/FKfDsWp/7PrnMe9rrWb/ANPwUMPlbRTd3HGx0bj73Ne14x4lM1Q+inJMdzllGh8gvDTYvHBJaKJzw7RuhXHebSe3LkjB43l7qZr1/wBNb9ouNse6Ohpu7gjaXPeQR5 /L1Wj5KiRtzY+ir1eKSzym+vJU2yEam6W5S3/1n8C8b/lv3d/7aatubZXLx2GsnbM17gLHeyvZK1zj1TvHqfnOV48vzfMvL+Vb5WMp8Rkp35mv8PInkovxR8xLnOJcfNW1RilnkPGp+i9+LxFp2xraLzEwrQVJnhD2vuCVKXk2uUhdZSmWw1G6vyTF5pnltfVRZ81t1dwyxF4YJQCetlJU0jKiQNc42G+yq5dNV4IvHH5RD5z+2Jxq/h/CqfC6SaWOasYapznwkxyMaWtbZ35rR/ssYBW434sRmMraPv8AuyL28Wt9r/FdudrX/kE3/wBn/JfOfsI46o+FZsSpMRZK+GsjY1j44y82ba9xfkSpvb4N9m9PHt7bk4I7P6WDC2VcbC96ue0djlLQcK4e+OlcOh9PRcy4pw3S 1Fjv2jIb4W4wf+1h0c/r1XVmOwTyYbPHTYszHBHE58UtObu0FyC0/RMl4muoeF/0rwbyeflve8fZ O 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" alt="Dr. Ajeet Kumar Srivastava" class="profile-photo">
+        <h1>Dr. Ajeet Kumar Srivastava</h1>
+        <p class="title">Assistant Professor (Selection Grade)</p>
+        <p class="institution">Department of Biotechnology, R.V. College of Engineering</p>
+        <p class="tagline">18+ Years in Renewable Energy & Sustainable Biotechnology Research</p>
+        
+        <div class="quick-links">
+            <a href="mailto:ajeeth@rvce.edu.in">📧 Email</a>
+            <a href="https://scholar.google.com/citations?hl=en&user=z_B_U8kAAAAJ" target="_blank">🎓 Google Scholar</a>
+            <a href="https://www.researchgate.net/profile/Ajeet-Srivastava" target="_blank">🔬 ResearchGate</a>
+            <a href="https://orcid.org/0000-0003-2748-946X" target="_blank">🆔 ORCID</a>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="container">
+        <div class="section">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>I serve as Assistant Professor (Selection Grade) in the Department of Biotechnology at R.V. College of Engineering, Bengaluru. With over 18 years of academic and research experience, I hold an M.Tech in Biotechnology from U.P. Technical University and a Ph.D. in Biotechnology from Kuvempu University (2016).</p>
+                
+                <p>My research focuses on sustainable bioprocessing and renewable energy conversion for a cleaner, circular bioeconomy. My expertise spans lignocellulosic biomass conversion, bioethanol production, nanotechnology-based drug delivery systems, and bioactive compound recovery.</p>
+                
+                <p>I have authored numerous peer-reviewed papers, several book chapters with Springer and CRC Press, and hold a published Indian patent on wound healing biomaterials.</p>
+            </div>
+        </div>
+
+        <!-- Expertise Section -->
+        <div class="section">
+            <h2>Areas of Expertise</h2>
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>🔋 Renewable Energy & Biofuels</h3>
+                    <p>Bioethanol production from lignocellulosic biomass</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>🧬 Industrial Biotechnology</h3>
+                    <p>Fermentation technology and enzyme engineering</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>⚗️ Sustainable Bioprocessing</h3>
+                    <p>Waste-to-energy conversion technologies</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>💊 Nanotechnology</h3>
+                    <p>Drug delivery systems and biomaterials</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Research Highlights -->
+        <div class="section">
+            <h2>Research Highlights</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">69</div>
+                    <div class="stat-label">Publications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">27,000+</div>
+                    <div class="stat-label">Reads</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">114</div>
+                    <div class="stat-label">Citations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Patent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">₹75L+</div>
+                    <div class="stat-label">Research Funding</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Publications -->
+        <div class="section">
+            <h2>Recent Publications</h2>
+            <ul class="publication-list">
+                <li class="publication-item">
+                    <div class="publication-title">Bioremediation of Industrial Wastewater Using Laccase Enzyme</div>
+                    <div class="publication-details">International Journal of Innovative Research In Technology, 12(1), 1525–1529, June 2025</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-title">SafeTrack: An ML-Driven System for Monitoring Workplace Hygiene and Safety Compliance</div>
+                    <div class="publication-details">JETIR, 12(1), b390–b396, January 2025</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-title">Decoding Genes: Biostatistical Insights In Cytogenetics</div>
+                    <div class="publication-details">JETIR, 11(09), a232–a238, September 2024</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-title">Drug Design Using Computational Chemistry</div>
+                    <div class="publication-details">JETIR, 11(9), a311–a315, September 2024</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-title">Advanced Biochemical Strategies in Hazardous Waste Management: Leveraging AI and IoT Technologies</div>
+                    <div class="publication-details">JETIR, 11(8), g211–g229, August 2024</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="section">
+            <h2>Contact</h2>
+            <p style="font-size: 1.1em; color: #555; margin-bottom: 20px;">
+                📍 R.V. College of Engineering, Bengaluru, Karnataka – 560059, India
+            </p>
+            <div class="contact-buttons">
+                <a href="mailto:ajeeth@rvce.edu.in" class="contact-btn">✉️ Email Me</a>
+                <a href="https://scholar.google.com/citations?hl=en&user=z_B_U8kAAAAJ" target="_blank" class="contact-btn">📚 View Publications</a>
+                <a href="Dr_Ajeet_Kumar_Srivastava_Resume.docx" class="contact-btn resume-btn" download>📄 Download Resume</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2026 Dr. Ajeet Kumar Srivastava | R.V. College of Engineering, Bengaluru</p>
+        <p>Specializing in Renewable Energy, Biofuels & Sustainable Biotechnology</p>
+    </div>
+
+</body>
+</html>
